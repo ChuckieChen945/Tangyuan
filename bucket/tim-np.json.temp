@@ -1,3 +1,4 @@
+// TODO: 转用 winget
 {
     "version": "0.0.1",
     "description": "create shims for TIM",

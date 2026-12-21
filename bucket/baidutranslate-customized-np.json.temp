@@ -1,3 +1,4 @@
+// TODO: 转用 winget
 {
     "version": "2.1.0",
     "description": "轻·快的多语种翻译工具。A fast and lightweight multilingual translation tool.",

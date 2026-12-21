@@ -7,7 +7,7 @@
     "homepage": "https://visualstudio.microsoft.com/zh-hans/visual-cpp-build-tools/",
     "license": "Unknow",
     "url": "https://aka.ms/vs/17/release/vs_BuildTools.exe",
-    "hash": "c7ed45fe45337b51c63cebbefd63010c2796cf05a617bd6e4ba46d57432e86e7",
+    "hash": "83fd908a87523ed6430a7ab69473ff075ee55f04b69d7c6ee0cee1b9a30aa2f0",
     "installer": {
         "file": "vs_BuildTools.exe",
         "args": ["--passive", "--norestart"]
