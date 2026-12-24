@@ -8,6 +8,10 @@
     "pre_install": [
         "$userDir = Join-Path $persist_dir 'Rime'",
         "if (-not (Test-Path -LiteralPath $userDir)) { New-Item -Path $userDir -ItemType Directory | Out-Null }",
+        "$plumCacheDir = Join-Path $persist_dir 'plum_cache'",
+        "if (-not (Test-Path -LiteralPath $plumCacheDir)) { New-Item -Path $plumCacheDir -ItemType Directory | Out-Null }",
+        "$plumDir = Join-Path $persist_dir 'plum'",
+        "if (-not (Test-Path -LiteralPath $plumDir)) { New-Item -Path $plumDir -ItemType Directory | Out-Null }",
         "$server = Join-Path $dir 'WeaselServer.exe'",
         "& $server '/q'",
         "if ($LASTEXITCODE -ne 0) { error \"Unable to stop the existing Weasel server (exit code $LASTEXITCODE).\"; break }",
@@ -33,7 +37,7 @@
         "# ---",
         "$deployer = Join-Path $dir 'WeaselDeployer.exe'",
         "& $deployer '/deploy'",
-        "if ($LASTEXITCODE -ne 0) { break \"Rime deployment failed (exit code $LASTEXITCODE).\"; break }",
+        "if ($LASTEXITCODE -ne 0) { error \"Rime deployment failed (exit code $LASTEXITCODE).\"; break }",
         "# ---",
         "$weasel_dir = $dir.Replace('\\', '\\\\')",
         "'install-autostart.reg' | ForEach-Object {",
@@ -77,14 +81,16 @@
             "    $setup = Join-Path $dir 'WeaselSetup.exe'",
             "    & $setup '/u'",
             "    if ($LASTEXITCODE -ne 0) { error \"Weasel input method removal failed (exit code $LASTEXITCODE).\"; break }",
+            "    Start-Sleep -Seconds 3 # 等待操作完成",
             "}"
         ]
     },
-    "persist": "Rime",
+    "persist": ["Rime", "plum_cache", "plum", "rime-install-config.bat"],
     "bin": [
         ["WeaselSetup.exe", "weasel-setup"],
         ["WeaselDeployer.exe", "weasel-deployer"],
-        ["WeaselServer.exe", "weasel-server"]
+        ["WeaselServer.exe", "weasel-server"],
+        ["rime-install.bat", "rime-install"]
     ],
     "notes": [
         "如需手动管理开机自启，可运行以下命令导入：",
