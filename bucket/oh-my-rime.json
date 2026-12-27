@@ -6,7 +6,7 @@
     "url": "https://github.com/Mintimate/oh-my-rime/archive/refs/heads/main.zip",
     "hash": "fba0bd47b619f291d3078d7521e8412cbdc059d643b26f4c079a31b121e46b76",
     "extract_dir": "oh-my-rime-main",
-    "depends": "ChuckieChen945_Tangyuan/weasel-np-customized",
+    "depends": "ChuckieChen945_Tangyuan/weasel-np",
     "post_install": [
         "info \"Redeploying Rime config...\"",
         "& weasel-deployer '/deploy'",
