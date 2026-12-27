@@ -89,7 +89,8 @@
         ["rime-install.bat", "rime-install"]
     ],
     "notes": [
-        "如需手动管理开机自启，可运行以下命令导入：",
+        "1. 本安装包配合 ChuckieChen945_Tangyuan/oh-my-rime 使用",
+        "2. 如需手动管理开机自启，可运行以下命令导入：",
         "  reg import \"$dir\\install-autostart.reg\"",
         "  reg import \"$dir\\uninstall-autostart.reg\""
     ],
