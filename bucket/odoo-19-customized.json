@@ -1,5 +1,5 @@
 {
-    "version": "2027.01.02.004045",
+    "version": "2027.01.02.093513",
     "description": "odoo 带自定义设置",
     "license": "Unknown",
     "depends": [
@@ -9,7 +9,7 @@
         "main/wkhtmltopdf"
     ],
     "url": "https://github.com/odoo/odoo/archive/refs/heads/19.0.zip",
-    "hash": "9fd2f13300fe471b45cbb91d701b2293a70fbc8cd5d79a2e8d416f45c42b669c",
+    "hash": "ce697919eb58c1dfd1458ffb655e3b32092d95835815ad45d2a89de112d7a9d5",
     "extract_dir": "odoo-19.0",
     "pre_install": [
         "New-Item -Path $dir -Name 'odoo.conf' -ItemType 'file'",
